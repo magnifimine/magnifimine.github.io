@@ -84,7 +84,7 @@
         background:linear-gradient(135deg,#ffe14d 0%,#ffb800 100%);
         background-size:200% auto; border:none; border-radius:12px;
         cursor:pointer; text-decoration:none; transition:all .25s ease;
-        box-shadow:0 8px 25px rgba(255,184,0,.35); margin-bottom:12px;
+        box-shadow:0 8px 25px rgba(255,184,0,.35); margin-bottom:8px;
         opacity:0;
         animation: fadeUp .6s ease .45s forwards, btnGlow 2.5s ease-in-out 1.2s infinite;
         position:relative; overflow:hidden;
@@ -110,10 +110,18 @@
     .btn-download:hover svg { animation:bounceDown .6s ease infinite; }
     @keyframes bounceDown { 0%,100%{transform:translateY(0);} 50%{transform:translateY(3px);} }
 
+    /* ===== Пометка ОС под основной кнопкой ===== */
+    .os-hint {
+        display: block; margin: 0 0 18px;
+        font-size: 12px; color: #888; letter-spacing: .3px;
+        opacity: 0; animation: fadeUp .6s ease .55s forwards;
+    }
+    .os-hint b { color: #ffc800; font-weight: 700; }
+
     /* ===== Запасной лаунчер ===== */
     .fallback {
         margin-top: 6px; margin-bottom: 20px;
-        opacity:0; animation: fadeUp .6s ease .55s forwards;
+        opacity:0; animation: fadeUp .6s ease .6s forwards;
     }
     .btn-fallback {
         display:inline-flex; align-items:center; justify-content:center; gap:10px;
@@ -133,11 +141,12 @@
         display:block; margin-top:6px; font-size:11px;
         color:#777; line-height:1.4;
     }
+    .fallback-hint b { color:#c9a227; font-weight:700; }
 
     .menu {
         display:grid; grid-template-columns:1fr 1fr; gap:10px;
         margin-bottom:18px;
-        opacity:0; animation: fadeUp .6s ease .65s forwards;
+        opacity:0; animation: fadeUp .6s ease .7s forwards;
     }
     .btn-menu {
         display:inline-flex; flex-direction:column; align-items:center; justify-content:center;
@@ -159,7 +168,7 @@
         letter-spacing:.5px; color:#4fc3f7; background:rgba(79,195,247,.08);
         border:1px solid rgba(79,195,247,.4); border-radius:12px;
         cursor:pointer; text-decoration:none; transition:all .25s ease;
-        opacity:0; animation: fadeUp .6s ease .8s forwards;
+        opacity:0; animation: fadeUp .6s ease .85s forwards;
     }
     .btn-telegram:hover {
         background:rgba(79,195,247,.15); border-color:rgba(79,195,247,.7);
@@ -269,6 +278,7 @@
         </svg>
         Скачать лаунчер
     </a>
+    <span class="os-hint">Для <b>Windows 10</b> и новее</span>
 
     <!-- ===== Запасной лаунчер ===== -->
     <div class="fallback">
@@ -280,7 +290,7 @@
             Запасной лаунчер
         </a>
         <span class="fallback-hint">
-            Если основной не запускается или не скачивается — попробуйте эту версию
+            Для <b>Windows 7</b> и новее. Если основной не запускается или не скачивается — попробуйте эту версию
         </span>
     </div>
 
@@ -333,7 +343,7 @@
 <div class="card hidden" id="page-guide">
     <div class="badge">ИНСТРУКЦИЯ</div>
     <h1 class="guide-title">Перед установкой</h1>
-    <p class="guide-sub" id="guide-sub">Основной лаунчер — выполните шаги по порядку</p>
+    <p class="guide-sub" id="guide-sub">Основной лаунчер (Windows 10+) — выполните шаги по порядку</p>
 
     <div class="steps">
         <div class="step">
@@ -362,21 +372,21 @@
             <div class="step-num">3</div>
             <div class="step-body">
                 <div class="step-title">Скачайте лаунчер</div>
-                <div class="step-text" id="guide-launch-text">После установки компонентов можно качать основной лаунчер.</div>
+                <div class="step-text" id="guide-launch-text">После установки компонентов можно качать основной лаунчер <b>(Windows 10+)</b>.</div>
                 <a href="https://github.com/magnifimine/limonovka/raw/main/Limonovka_Setup.exe" id="guide-launch-link" class="btn-step launch">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
                         <polyline points="7 10 12 15 17 10"/>
                         <line x1="12" y1="15" x2="12" y2="3"/>
                     </svg>
-                    <span id="guide-launch-label">Скачать лаунчер</span>
+                    <span id="guide-launch-label">Скачать лаунчер (Win10+)</span>
                 </a>
             </div>
         </div>
     </div>
 
     <div class="guide-note">
-        <b>Важно:</b> если лаунчер уже запускался ранее и всё работает — компоненты можно не устанавливать повторно. Если после установки лаунчер не открывается, перезагрузите ПК.
+        <b>Важно:</b> основной лаунчер требует <b>Windows 10 или новее</b>. Для <b>Windows 7 / 8 / 8.1</b> используйте <b>запасной лаунчер</b> — он совместим с Win7 SP1 (при наличии обновления KB3140245 для HTTPS). Если лаунчер уже запускался ранее и всё работает — компоненты можно не устанавливать повторно. Если после установки лаунчер не открывается, перезагрузите ПК.
     </div>
 
     <a href="#" id="guide-back" class="guide-back">← Назад на главную</a>
@@ -401,18 +411,22 @@
             guide.classList.remove('hidden');
 
             var isFallback = (page === 'fallback');
+            var osLabel = isFallback ? 'Windows 7+' : 'Windows 10+';
+
             document.getElementById('guide-sub').textContent =
-                (isFallback ? 'Запасной лаунчер' : 'Основной лаунчер') + ' — выполните шаги по порядку';
+                (isFallback ? 'Запасной лаунчер' : 'Основной лаунчер') +
+                ' (' + osLabel + ') — выполните шаги по порядку';
 
             document.getElementById('guide-launch-text').innerHTML =
                 'После установки компонентов можно качать ' +
-                (isFallback ? 'запасной' : 'основной') + ' лаунчер.';
+                (isFallback ? 'запасной' : 'основной') + ' лаунчер ' +
+                '<b>(' + osLabel + ')</b>.';
 
             document.getElementById('guide-launch-link').href =
                 isFallback ? LAUNCHER_FALLBACK : LAUNCHER_MAIN;
 
             document.getElementById('guide-launch-label').textContent =
-                isFallback ? 'Скачать запасной лаунчер' : 'Скачать лаунчер';
+                isFallback ? 'Скачать запасной лаунчер (Win7+)' : 'Скачать лаунчер (Win10+)';
         } else {
             guide.classList.add('hidden');
             main.classList.remove('hidden');
