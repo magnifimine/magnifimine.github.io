@@ -53,17 +53,18 @@
         padding: 10px 18px; border-radius: 10px;
         font-size: 13px; font-weight: 700; letter-spacing: .3px;
         text-decoration: none; transition: all .25s ease;
-        color: #ffc800; background: rgba(255,200,0,.1);
+        color: #ffc800; background: rgba(20,20,20,.75);
         border: 1px solid rgba(255,200,0,.45);
+        backdrop-filter: blur(6px);
     }
     .landing-top a:hover {
-        background: rgba(255,200,0,.2); transform: translateY(-2px);
+        background: rgba(40,40,40,.9); transform: translateY(-2px);
     }
     .landing-top a.forum {
-        color: #b39ddb; background: rgba(149,117,205,.1);
+        color: #b39ddb; background: rgba(20,20,20,.75);
         border-color: rgba(149,117,205,.45);
     }
-    .landing-top a.forum:hover { background: rgba(149,117,205,.2); }
+    .landing-top a.forum:hover { background: rgba(40,40,40,.9); }
 
     /* ===== КАРТОЧКА (телефон) ===== */
     .card {
@@ -88,13 +89,14 @@
         animation: logoShine 3s linear infinite;
     }
     @keyframes logoShine { to { background-position: 200% center; } }
-    .subtitle { color:#999; font-size:15px; margin-bottom:35px;
+    .subtitle { color:#ccc; font-size:15px; margin-bottom:35px;
         opacity:0; animation: fadeUp .6s ease .3s forwards; }
     .badge {
-        display:inline-block; background:rgba(255,200,0,.1);
+        display:inline-block; background:rgba(20,20,20,.75);
         border:1px solid rgba(255,200,0,.4); color:#ffc800;
         padding:4px 14px; border-radius:30px; font-size:12px;
         margin-bottom:25px; font-weight:600;
+        backdrop-filter: blur(6px);
         opacity:0; animation: fadeUp .6s ease .15s forwards;
     }
     @keyframes fadeUp { from{opacity:0;transform:translateY(15px);} to{opacity:1;transform:translateY(0);} }
@@ -133,7 +135,9 @@
 
     .os-hint {
         display: block; margin: 0 0 18px;
-        font-size: 12px; color: #888; letter-spacing: .3px;
+        font-size: 12px; color: #ccc; letter-spacing: .3px;
+        background: rgba(20,20,20,.75); border-radius: 8px;
+        padding: 6px 10px; backdrop-filter: blur(6px);
         opacity: 0; animation: fadeUp .6s ease .55s forwards;
     }
     .os-hint b { color: #ffc800; font-weight: 700; }
@@ -145,12 +149,13 @@
     .btn-fallback {
         display:inline-flex; align-items:center; justify-content:center; gap:10px;
         width:100%; padding:12px 20px; font-size:14px; font-weight:700;
-        letter-spacing:.3px; color:#ffc800; background:rgba(255,200,0,.06);
-        border:1px dashed rgba(255,200,0,.45); border-radius:10px;
+        letter-spacing:.3px; color:#ffc800; background:rgba(20,20,20,.8);
+        border:1px dashed rgba(255,200,0,.55); border-radius:10px;
         cursor:pointer; text-decoration:none; transition:all .25s ease;
+        backdrop-filter: blur(6px);
     }
     .btn-fallback:hover {
-        background:rgba(255,200,0,.12);
+        background:rgba(40,40,40,.95);
         border-style:solid; border-color:rgba(255,200,0,.8);
         transform:translateY(-2px);
         box-shadow:0 8px 20px rgba(255,200,0,.15);
@@ -158,9 +163,11 @@
     .btn-fallback svg { width:18px; height:18px; }
     .fallback-hint {
         display:block; margin-top:6px; font-size:11px;
-        color:#777; line-height:1.4;
+        color:#ccc; line-height:1.4;
+        background: rgba(20,20,20,.75); border-radius: 8px;
+        padding: 5px 9px; backdrop-filter: blur(6px);
     }
-    .fallback-hint b { color:#c9a227; font-weight:700; }
+    .fallback-hint b { color:#ffc800; font-weight:700; }
 
     .menu {
         display:grid; grid-template-columns:1fr 1fr; gap:10px;
@@ -170,12 +177,13 @@
     .btn-menu {
         display:inline-flex; flex-direction:column; align-items:center; justify-content:center;
         gap:6px; padding:14px 8px; font-size:12px; font-weight:700; letter-spacing:.3px;
-        color:#ddd; background:rgba(255,255,255,.04);
-        border:1px solid rgba(255,255,255,.1); border-radius:12px;
+        color:#eee; background:rgba(20,20,20,.8);
+        border:1px solid rgba(255,255,255,.18); border-radius:12px;
         text-decoration:none; transition:all .25s ease;
+        backdrop-filter: blur(6px);
     }
     .btn-menu:hover {
-        color:#ffc800; background:rgba(255,200,0,.08);
+        color:#ffc800; background:rgba(40,40,40,.95);
         border-color:rgba(255,200,0,.5); transform:translateY(-3px);
         box-shadow:0 8px 20px rgba(255,200,0,.15);
     }
@@ -184,13 +192,14 @@
     .btn-telegram {
         display:inline-flex; align-items:center; justify-content:center; gap:10px;
         width:100%; padding:15px 30px; font-size:15px; font-weight:700;
-        letter-spacing:.5px; color:#4fc3f7; background:rgba(79,195,247,.08);
-        border:1px solid rgba(79,195,247,.4); border-radius:12px;
+        letter-spacing:.5px; color:#4fc3f7; background:rgba(20,20,20,.8);
+        border:1px solid rgba(79,195,247,.5); border-radius:12px;
         cursor:pointer; text-decoration:none; transition:all .25s ease;
+        backdrop-filter: blur(6px);
         opacity:0; animation: fadeUp .6s ease .85s forwards;
     }
     .btn-telegram:hover {
-        background:rgba(79,195,247,.15); border-color:rgba(79,195,247,.7);
+        background:rgba(40,40,40,.95); border-color:rgba(79,195,247,.8);
         transform:translateY(-3px); box-shadow:0 10px 25px rgba(79,195,247,.25);
     }
     .btn-telegram:hover svg { animation: tgWiggle .5s ease infinite; }
@@ -205,14 +214,17 @@
         background-clip: text; margin-bottom: 6px;
         animation: logoShine 3s linear infinite;
     }
-    .guide-sub { color:#999; font-size:14px; margin-bottom:26px; }
+    .guide-sub { color:#ccc; font-size:14px; margin-bottom:26px;
+        background: rgba(20,20,20,.75); border-radius: 8px;
+        padding: 6px 10px; backdrop-filter: blur(6px); }
     .steps { text-align:left; margin-bottom: 26px; }
     .step {
         display:flex; gap:14px; align-items:flex-start;
         padding:14px 16px; margin-bottom:12px;
-        background:rgba(255,255,255,.03);
-        border:1px solid rgba(255,255,255,.08);
+        background:rgba(20,20,20,.8);
+        border:1px solid rgba(255,255,255,.15);
         border-radius:12px;
+        backdrop-filter: blur(6px);
         opacity:0; transform:translateY(12px);
         animation: fadeUp .5s ease forwards;
     }
@@ -227,7 +239,7 @@
     }
     .step-body { flex:1; }
     .step-title { font-size:14px; font-weight:700; color:#fff; margin-bottom:3px; }
-    .step-text { font-size:12px; color:#999; line-height:1.5; }
+    .step-text { font-size:12px; color:#ccc; line-height:1.5; }
     .step-text a { color:#7ec8e3; text-decoration:none; }
     .step-text a:hover { text-decoration:underline; }
     .btn-step {
@@ -235,9 +247,9 @@
         margin-top:8px; padding:8px 16px; font-size:12px; font-weight:700;
         border-radius:8px; text-decoration:none; transition:all .25s ease;
     }
-    .btn-step.vc { color:#7ec8e3; background:rgba(126,200,227,.08);
+    .btn-step.vc { color:#7ec8e3; background:rgba(20,20,20,.8);
         border:1px solid rgba(126,200,227,.45); }
-    .btn-step.vc:hover { background:rgba(126,200,227,.18); transform:translateY(-1px); }
+    .btn-step.vc:hover { background:rgba(40,40,40,.95); transform:translateY(-1px); }
     .btn-step.launch { color:#1a1a1a;
         background:linear-gradient(135deg,#ffe14d,#ffb800);
         border:none; box-shadow:0 4px 15px rgba(255,184,0,.3); }
@@ -246,16 +258,19 @@
     .btn-step svg { width:16px; height:16px; }
     .guide-back {
         display:inline-flex; align-items:center; gap:6px;
-        font-size:13px; font-weight:600; color:#888;
+        font-size:13px; font-weight:600; color:#ccc;
         text-decoration:none; transition:color .25s ease;
+        background: rgba(20,20,20,.75); border-radius: 8px;
+        padding: 6px 10px; backdrop-filter: blur(6px);
     }
     .guide-back:hover { color:#ffc800; }
     .guide-note {
-        font-size:11px; color:#777; line-height:1.5;
+        font-size:11px; color:#ccc; line-height:1.5;
         padding:12px 14px; margin-bottom:22px;
-        background:rgba(255,200,0,.05);
-        border:1px solid rgba(255,200,0,.2);
+        background:rgba(20,20,20,.8);
+        border:1px solid rgba(255,200,0,.25);
         border-radius:10px; text-align:left;
+        backdrop-filter: blur(6px);
     }
     .guide-note b { color:#ffc800; }
 
@@ -464,7 +479,7 @@
             photos.push('photo/' + i + '.png');
         }
 
-        var INTERVAL = 10000; // 10 секунд на одну фотографию
+        var INTERVAL = 5000; // 5 секунд на одну фотографию
 
         var slides = [];
         photos.forEach(function (src, i) {
