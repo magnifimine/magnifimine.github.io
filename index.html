@@ -15,15 +15,6 @@
         padding: 20px; overflow-x: hidden;
     }
 
-    /* ===== ПК: карточка в левом верхнем углу ===== */
-    @media (min-width: 769px) {
-        body {
-            align-items: flex-start;
-            justify-content: flex-start;
-            padding: 24px;
-        }
-    }
-
     /* ===== ФОНОВЫЙ СЛАЙДШОУ (только ПК) ===== */
     .bg-slideshow { display: none; }
     .bg-slide {
@@ -73,6 +64,8 @@
         border-color: rgba(149,117,205,.45);
     }
     .landing-top a.forum:hover { background: rgba(149,117,205,.2); }
+
+    /* ===== КАРТОЧКА (телефон) ===== */
     .card {
         position: relative; z-index: 1;
         background: rgba(20,20,20,.85);
@@ -268,9 +261,14 @@
 
     .hidden { display: none !important; }
 
-    /* ===== ПК: фон-слайдшоу из папки photo ===== */
+    /* ===== ПК: без карточки, всё слева сверху, фон-слайдшоу ===== */
     @media (min-width: 769px) {
-        body { background: #0d0d0d; }
+        body {
+            background: #0d0d0d;
+            align-items: flex-start;
+            justify-content: flex-start;
+            padding: 24px;
+        }
         .bg-slideshow {
             display: block;
             position: fixed;
@@ -282,6 +280,23 @@
             background: radial-gradient(circle, rgba(255,200,0,.12) 0%, transparent 70%);
             z-index: -1;
         }
+        .card {
+            background: transparent;
+            border: none;
+            border-radius: 0;
+            box-shadow: none;
+            backdrop-filter: none;
+            padding: 0;
+            max-width: 420px;
+            text-align: left;
+            margin: 0;
+        }
+        .logo { margin-bottom: 6px; }
+        .subtitle { margin-bottom: 28px; }
+        .badge { margin-bottom: 16px; }
+        .menu { margin-bottom: 16px; }
+        .btn-download { margin-bottom: 6px; }
+        .os-hint { margin-bottom: 16px; }
     }
 
     @media (max-width:500px) {
