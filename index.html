@@ -14,6 +14,25 @@
         display: flex; align-items: center; justify-content: center;
         padding: 20px; overflow-x: hidden;
     }
+
+    /* ===== ФОНОВЫЙ СЛАЙДШОУ (только ПК) ===== */
+    .bg-slideshow { display: none; }
+    .bg-slide {
+        position: fixed; inset: 0;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        opacity: 0;
+        transition: opacity 1.5s ease-in-out;
+        z-index: -2;
+    }
+    .bg-slide.active { opacity: 1; }
+    .bg-slide::after {
+        content: '';
+        position: absolute; inset: 0;
+        background: rgba(0, 0, 0, 0.55);
+    }
+
     .bg-glow {
         position: fixed; width: 600px; height: 600px;
         background: radial-gradient(circle, rgba(255,200,0,.15) 0%, transparent 70%);
@@ -110,7 +129,6 @@
     .btn-download:hover svg { animation:bounceDown .6s ease infinite; }
     @keyframes bounceDown { 0%,100%{transform:translateY(0);} 50%{transform:translateY(3px);} }
 
-    /* ===== Пометка ОС под основной кнопкой ===== */
     .os-hint {
         display: block; margin: 0 0 18px;
         font-size: 12px; color: #888; letter-spacing: .3px;
@@ -118,7 +136,6 @@
     }
     .os-hint b { color: #ffc800; font-weight: 700; }
 
-    /* ===== Запасной лаунчер ===== */
     .fallback {
         margin-top: 6px; margin-bottom: 20px;
         opacity:0; animation: fadeUp .6s ease .6s forwards;
@@ -178,7 +195,6 @@
     @keyframes tgWiggle { 0%,100%{transform:rotate(0);} 25%{transform:rotate(-10deg);} 75%{transform:rotate(10deg);} }
     .btn-telegram svg { width:20px; height:20px; }
 
-    /* ===== Страница-инструкция ===== */
     .guide-title {
         font-size: 26px; font-weight: 900; letter-spacing: 1px;
         background: linear-gradient(90deg,#ffe14d,#ffb800,#ffe14d);
@@ -241,8 +257,23 @@
     }
     .guide-note b { color:#ffc800; }
 
-    /* ===== Переключение страниц ===== */
     .hidden { display: none !important; }
+
+    /* ===== ПК: фон-слайдшоу из папки photo ===== */
+    @media (min-width: 769px) {
+        body { background: #0d0d0d; }
+        .bg-slideshow {
+            display: block;
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background: #0d0d0d;
+        }
+        .bg-glow {
+            background: radial-gradient(circle, rgba(255,200,0,.12) 0%, transparent 70%);
+            z-index: -1;
+        }
+    }
 
     @media (max-width:500px) {
         .card { padding:35px 25px; }
@@ -258,6 +289,10 @@
 </style>
 </head>
 <body>
+
+<!-- Фоновый слайдшоу (отображается только на ПК) -->
+<div class="bg-slideshow" id="bgSlideshow"></div>
+
 <div class="bg-glow"></div>
 
 <div class="landing-top">
@@ -393,6 +428,37 @@
 </div>
 
 <script>
+    // ===== Фоновый слайдшоу (только ПК) =====
+    (function () {
+        var slideshow = document.getElementById('bgSlideshow');
+        var isDesktop = window.matchMedia('(min-width: 769px)').matches;
+        if (!slideshow || !isDesktop) return;
+
+        // Фото в папке photo: 1.png … 8.png
+        var photos = [];
+        for (var i = 1; i <= 8; i++) {
+            photos.push('photo/' + i + '.png');
+        }
+
+        var INTERVAL = 10000; // 10 секунд на одну фотографию
+
+        var slides = [];
+        photos.forEach(function (src, i) {
+            var div = document.createElement('div');
+            div.className = 'bg-slide' + (i === 0 ? ' active' : '');
+            div.style.backgroundImage = 'url("' + src + '")';
+            slideshow.appendChild(div);
+            slides.push(div);
+        });
+
+        var current = 0;
+        setInterval(function () {
+            slides[current].classList.remove('active');
+            current = (current + 1) % slides.length;
+            slides[current].classList.add('active');
+        }, INTERVAL);
+    })();
+
     // Ссылки
     var LAUNCHER_MAIN     = "https://github.com/magnifimine/limonovka/raw/main/Limonovka_Setup.exe";
     var LAUNCHER_FALLBACK = "https://github.com/magnifimine/limonovka/raw/main/Limonovka_Setup2.exe";
@@ -433,10 +499,8 @@
         }
     }
 
-    // Показ нужной страницы по ?guide=
     showPage(getParam('guide'));
 
-    // Назад на главную без перезагрузки
     document.getElementById('guide-back').addEventListener('click', function (e) {
         e.preventDefault();
         history.pushState({}, '', window.location.pathname);
